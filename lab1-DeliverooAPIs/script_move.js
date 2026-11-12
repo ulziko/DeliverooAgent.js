@@ -1,14 +1,14 @@
 import 'dotenv/config'
 import { DjsConnect, DjsClientSocket } from "@unitn-asa/deliveroo-js-sdk/client";
 
+
 const socket = DjsConnect()
 
 async function myFn () {
-
     let up = await socket.emitMove('up');
     let right = await socket.emitMove('right');
-    
 }
+
 
 myFn ()
 

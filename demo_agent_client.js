@@ -3,8 +3,8 @@ import { DjsConnect } from "@unitn-asa/deliveroo-js-sdk/client";
 
 const socket = DjsConnect();
 
-// socket.onConnect( () => console.log( "socket", socket.id ) );
-// socket.onDisconnect( () => console.log( "disconnected", socket.id ) );
+socket.onConnect( () => console.log( "socket", socket.id ));
+socket.onDisconnect( () => console.log( "disconnected", socket.id ) );
 
 async function agentLoop () {
 
@@ -23,7 +23,7 @@ async function agentLoop () {
             
             let current = { up: 'down', right: 'left', down: 'up', left: 'right' }[previous] // backward
 
-            if ( tried.length < 3 ) { // try haed or turn (before going backward)
+            if ( tried.length < 3 ) { // try hard or turn (before going backward)
                 current = [ 'up', 'right', 'down', 'left' ].filter( d => d != current )[ Math.floor(Math.random()*3) ];
             }
             
@@ -34,9 +34,8 @@ async function agentLoop () {
                     previous = current;
                     break; // moved, continue
                 }
-                
+
                 tried.push( current );
-                
             }
             
         }
@@ -45,8 +44,6 @@ async function agentLoop () {
             console.log( 'stucked' );
             await new Promise(res=>setTimeout(res,1000)); // stucked, wait 1 sec and retry
         }
-
-
     }
 }
 

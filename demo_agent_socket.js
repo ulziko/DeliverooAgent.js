@@ -10,11 +10,11 @@ var socket = io( process.env.HOST, {
 });
 
 socket.on("connect", () => {
-    console.log( "socket connect", socket.id ); // x8WIv7-mJelg7on_ALbxc
+    console.log( "socket connect", socket.id ); 
 });
 
 socket.on("disconnect", () => {
-    console.log( "socket disconnect", socket.id ); // x8WIv7-mJelg7on_ALbxc
+    console.log( "socket disconnect", socket.id ); 
 });
 
 socket.on("sensing", ({self}) => {

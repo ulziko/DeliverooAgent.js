@@ -73,7 +73,7 @@ function optionsGeneration () {
     let nearest = Number.MAX_VALUE;
     for (const option of options) {
         if ( option[0] == 'go_pick_up' ) {
-            let [go_pick_up,x,y,id] = option;
+            let [go_pick_up, x, y, id] = option;
             let current_d = distance( {x, y}, me )
             if ( current_d < nearest ) {
                 best_option = option
@@ -87,7 +87,6 @@ function optionsGeneration () {
      */
     if ( best_option )
         myAgent.push( best_option )
-
 }
 
 /**

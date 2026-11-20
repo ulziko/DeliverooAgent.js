@@ -87,9 +87,12 @@ export function aStar(map, start, goal) {
 
     // Convert fixed-width string rows (2 chars per tile) into a 2D matrix
     // of tile-type strings. Slicing handles 2-char tiles such as '5!'.
+    // Rows can also be arrays of tile types (['3', '1', ...]).
     const grid = tiles.map(row =>
         Array.from({ length: width }, (_, col) =>
-            row.slice(col * 2, col * 2 + 2).trim()
+            Array.isArray(row)
+                ? String(row[col] ?? '').trim()
+                : row.slice(col * 2, col * 2 + 2).trim()
         )
     );
 
@@ -136,6 +139,17 @@ export function aStar(map, start, goal) {
     function heuristic(position) {
         return Math.abs(position.row - goal.row) +
                Math.abs(position.col - goal.col);
+    }
+
+    /**
+     * Arrow tiles are one-way: both the tile we leave and the tile we
+     * enter, if they are arrows, must point in the direction of the move.
+     */
+    const ARROWS = { '↑': 'up', '↓': 'down', '←': 'left', '→': 'right' };
+    function followsArrows(fromTile, toTile, move) {
+        if (ARROWS[fromTile] && ARROWS[fromTile] !== move) return false;
+        if (ARROWS[toTile] && ARROWS[toTile] !== move) return false;
+        return true;
     }
 
     /**
@@ -268,6 +282,10 @@ export function aStar(map, start, goal) {
 
             // Ignore walls, obstacles and out-of-bound positions.
             if (!isWalkable(row, col)) continue;
+
+            // One-way arrow tiles: can only be left and entered by moving
+            // in the arrow's direction.
+            if (!followsArrows(grid[current.row][current.col], grid[row][col], direction.move)) continue;
 
             // Ignore positions that have already been explored.
             if (closedSet.has(neighborKey)) continue;

@@ -1,8 +1,10 @@
 import 'dotenv/config';
 import { DjsConnect } from "@unitn-asa/deliveroo-js-sdk/client";
 
-const socket = DjsConnect();
-
+const socket = DjsConnect(
+  'http://localhost:8080',
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjBkMmNlNSIsIm5hbWUiOiJhbm9ueW1vdXMiLCJ0ZWFtSWQiOiIzMDM5ODEiLCJ0ZWFtTmFtZSI6IlpJIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3OTI2ODc4NDN9.pyQQBdewJI2vrPYG3Ghf91CJkSCivFlnIWZaw6TSbNY'
+);
 
 
 /**
@@ -20,8 +22,6 @@ socket.onSensing( ( { self } ) => {
     if ( y != undefined ) me.y = y;
     me.score = score;
 } )
-
-
 
 /**
  * @type { Map< string, {id: string, carriedBy?: string, x:number, y:number, reward:number} > }

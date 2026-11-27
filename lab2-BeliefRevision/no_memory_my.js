@@ -17,5 +17,4 @@ socket.onSensing((sensing) => {
     console.log("============================");
     agentBeliefs.forEach((a, id) => {console.log(`Agent ${a.name}(${a.score}) at ${a.x},${a.y} last seen at frame ${a.last_seen} `)
   });}
-
 });

@@ -1,7 +1,11 @@
 import 'dotenv/config';
 import { DjsConnect } from "@unitn-asa/deliveroo-js-sdk/client";
 
-const socket = DjsConnect();
+const socket = DjsConnect(
+  'http://localhost:8080',
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjBkMmNlNSIsIm5hbWUiOiJhbm9ueW1vdXMiLCJ0ZWFtSWQiOiIzMDM5ODEiLCJ0ZWFtTmFtZSI6IlpJIiwicm9sZSI6InVzZXIiLCJpYXQiOjE3OTI2ODc4NDN9.pyQQBdewJI2vrPYG3Ghf91CJkSCivFlnIWZaw6TSbNY'
+)
+
 
 /** @type { function ({x:number, y:number}, {x:number, y:number}): number } */
 function distance( {x:x1, y:y1}, {x:x2, y:y2}) {
@@ -236,8 +240,8 @@ class IntentionRevisionRevise extends IntentionRevision {
  * Start intention revision loop
  */
 
-// const myAgent = new IntentionRevisionQueue();
-const myAgent = new IntentionRevisionReplace();
+const myAgent = new IntentionRevisionQueue();
+// const myAgent = new IntentionRevisionReplace();
 // const myAgent = new IntentionRevisionRevise();
 myAgent.loop();
 

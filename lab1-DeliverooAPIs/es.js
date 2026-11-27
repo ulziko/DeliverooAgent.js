@@ -24,7 +24,7 @@ socket.onMap( async (width, height, tiles) => {
         }
         console.log( result ? `Moved ${direction} to ${result.x},${result.y}` : `Giving up on ${direction} at ${myPosition.x},${myPosition.y}` );
     }
-    // Pickup parcels
+    // Pickup parcelswd
     await socket.emitPickup();
 });
 

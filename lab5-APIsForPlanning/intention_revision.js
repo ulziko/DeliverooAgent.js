@@ -1,8 +1,6 @@
 import { DjsConnect } from "@unitn-asa/deliveroo-js-sdk/client";
 
 const client = DjsConnect(
-    'http://localhost:8080',
-    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjA5ZmQ2NDllNzZlIiwibmFtZSI6Im1hcmNvIiwiaWF0IjoxNjc5OTk3Njg2fQ.6_zmgL_C_9QgoOX923ESvrv2i2_1bgL_cWjMw4M7ah4'
 )
 
 function distance( {x:x1, y:y1}, {x:x2, y:y2}) {

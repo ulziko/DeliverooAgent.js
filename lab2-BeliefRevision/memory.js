@@ -45,7 +45,7 @@ socket.onSensing( ( sensing ) => {
     }
     // print, for each agent, its perception history from the most recent one
     for ( const logs of beliefset.values() ) {
-        const {id,name,x,y,direction} = logs[logs.length-1]
+        const {id, name, x, y, direction} = logs[logs.length-1]
         // compute if last known position is within perceiving area
         // (round, since a moving agent is in between two tiles)
         const inView = !! sensing.positions?.some( p => p.x == Math.round(x) && p.y == Math.round(y) );

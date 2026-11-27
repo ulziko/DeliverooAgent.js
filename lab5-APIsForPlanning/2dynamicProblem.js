@@ -23,7 +23,6 @@ function readFile ( filePath ) {
         })
 
     })
-
 }
 
 async function main () {

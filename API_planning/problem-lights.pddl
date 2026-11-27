@@ -1,0 +1,6 @@
+(define (problem three_lights_on)
+    (:domain light_domain)
+    (:objects light1 light2 light3 )
+    (:init (on light1) (on light2) (off light3))
+    (:goal (and(on light1) (on light2) (on light3)))
+    )
